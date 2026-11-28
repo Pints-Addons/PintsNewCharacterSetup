@@ -29,6 +29,7 @@ local SHORT_MAX = 2
 local function Sizes(cd)
 	local size = Look()
 	local w = cd.GetWidth and cd:GetWidth() or 0
+	if issecretvalue and issecretvalue(w) then w = 0 end   -- (WoW Forever can hide a button's width in combat)
 	local small = math.floor(size * 0.65 + 0.5)
 	if w and w > 0 then small = math.min(small, math.floor(w * 0.5)) end
 	return size, math.max(9, small)
